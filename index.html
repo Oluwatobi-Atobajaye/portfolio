@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oluwatobiloba Atobajaye – Lead Developer</title>
+<meta name="description" content="Lead full stack web developer based in Lagos, Nigeria. 200+ responsive websites shipped across ecommerce, education, health, real estate and more.">
+<meta property="og:title" content="Oluwatobiloba Atobajaye – Lead Developer">
+<meta property="og:description" content="Full stack web developer in Lagos. 200+ websites shipped.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%2323a863' font-family='monospace'>&lt;/&gt;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--mute:rgba(255,255,255,.55);--dim:rgba(255,255,255,.32);--line:rgba(255,255,255,.12);--g:#0b6e3f;--g2:#23a863;--g3:#04210f;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Bricolage Grotesque',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 55% at 50% 0,#000,transparent 75%)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--mono);font-weight:700;font-size:.9rem}
+.logo b{color:var(--g2)}
+.links{display:flex;gap:26px;font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.links a:hover{color:#fff}
+.hire{font-family:var(--mono);font-size:.78rem;border:1px solid var(--g);color:#fff;background:var(--g);padding:8px 16px;border-radius:4px;transition:.2s}
+.hire:hover{background:var(--g2);border-color:var(--g2)}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.76rem;color:var(--mute);border:1px solid var(--line);padding:7px 14px;border-radius:100px;margin-bottom:28px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 0 rgba(35,168,99,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(35,168,99,0)}100%{box-shadow:0 0 0 0 rgba(35,168,99,0)}}
+h1{font-size:clamp(2.6rem,6vw,4.7rem);font-weight:800;line-height:.98;letter-spacing:-.035em;margin-bottom:24px}
+h1 span{display:block;color:var(--g2)}
+.lede{color:var(--mute);font-size:1.05rem;max-width:520px;margin-bottom:34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{font-family:var(--mono);font-size:.82rem;font-weight:500;padding:13px 22px;border-radius:4px;border:1px solid var(--line);transition:.2s}
+.btn.p{background:var(--g);border-color:var(--g)}
+.btn.p:hover{background:var(--g2);border-color:var(--g2)}
+.btn:not(.p):hover{border-color:#fff}
+
+/* terminal */
+.term{background:#050505;border:1px solid var(--line);border-radius:10px;box-shadow:0 0 0 1px rgba(11,110,63,.25),0 30px 80px rgba(11,110,63,.18);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#222}
+.term-bar i:first-child{background:var(--g)}
+.term-bar span{margin-left:auto}
+.term pre{font-family:var(--mono);font-size:.82rem;line-height:1.85;padding:22px 22px 26px;min-height:320px;white-space:pre-wrap;word-break:break-word;color:rgba(255,255,255,.8)}
+.k{color:var(--g2)}.s{color:#fff}.c{color:var(--dim)}
+.caret{display:inline-block;width:8px;height:1em;background:var(--g2);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:72px}
+.stat{padding:26px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--g2)}
+.stat span{font-size:.85rem;color:var(--mute)}
+
+/* sections */
+section{padding:92px 0;border-top:1px solid var(--line)}
+.head{margin-bottom:40px;max-width:640px}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px}
+.head p{color:var(--mute)}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stack div{background:var(--bg);padding:26px}
+.stack h3{font-family:var(--mono);font-size:.82rem;color:var(--g2);font-weight:500;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-family:var(--mono);font-size:.76rem;color:var(--mute);border:1px solid var(--line);padding:5px 10px;border-radius:4px;transition:.2s}
+.chips span:hover{color:#fff;border-color:var(--g2)}
+
+/* work */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:34px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-family:var(--mono);font-size:.72rem;color:var(--dim);width:78px}
+.f{appearance:none;background:transparent;color:var(--mute);border:1px solid var(--line);font-family:var(--mono);font-size:.75rem;padding:7px 14px;border-radius:100px;cursor:pointer;transition:.2s}
+.f:hover{color:#fff;border-color:var(--g2)}
+.f.on{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#050505;display:flex;flex-direction:column;transition:border-color .3s,transform .3s;animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card:hover{border-color:var(--g);transform:translateY(-4px)}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a0a0a;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
+.card:hover .shot img{filter:grayscale(0);transform:scale(1.04)}
+.shot em{position:absolute;left:12px;top:12px;font-style:normal;font-family:var(--mono);font-size:.68rem;background:rgba(0,0,0,.8);border:1px solid var(--line);padding:3px 9px;border-radius:4px}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.cb small{font-family:var(--mono);font-size:.7rem;color:var(--g2)}
+.cb h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em;margin:4px 0 8px}
+.cb p{font-size:.86rem;color:var(--mute);margin-bottom:16px;flex:1}
+.cb a{font-family:var(--mono);font-size:.76rem;color:#fff;display:inline-flex;gap:8px;align-items:center}
+.cb a:hover{color:var(--g2)}
+.cb a::after{content:'↗';transition:transform .2s}
+.cb a:hover::after{transform:translate(2px,-2px)}
+.count{font-family:var(--mono);font-size:.76rem;color:var(--dim);margin-bottom:18px}
+
+/* timeline */
+.tl{border-left:1px solid var(--line);margin-left:6px;padding-left:34px}
+.tl article{position:relative;padding-bottom:42px}
+.tl article:last-child{padding-bottom:0}
+.tl article::before{content:'';position:absolute;left:-40px;top:8px;width:11px;height:11px;background:var(--bg);border:2px solid var(--g2);border-radius:50%}
+.tl time{font-family:var(--mono);font-size:.76rem;color:var(--g2)}
+.tl h3{font-size:1.25rem;font-weight:700;margin:6px 0 2px}
+.tl .org{color:var(--dim);font-size:.9rem;margin-bottom:14px}
+.tl li{list-style:none;color:var(--mute);font-size:.92rem;padding-left:20px;position:relative;margin-bottom:7px;max-width:700px}
+.tl li::before{content:'>';position:absolute;left:0;color:var(--g2);font-family:var(--mono)}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:64px}
+.edu div{border:1px solid var(--line);padding:24px;border-radius:10px}
+.edu small{font-family:var(--mono);color:var(--g2);font-size:.72rem}
+.edu h3{margin:6px 0 4px;font-size:1.05rem}
+.edu p{color:var(--mute);font-size:.88rem}
+
+/* contact */
+.contact{text-align:left}
+.big{font-size:clamp(2rem,5vw,3.8rem);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:760px;margin-bottom:30px}
+.big a{color:var(--g2);border-bottom:2px solid var(--g)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stack{grid-template-columns:1fr}.links{display:none}}
+@media(max-width:600px){.wrap{padding:0 18px}.hero{padding:60px 0 48px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.edu{grid-template-columns:1fr}section{padding:64px 0}.row label{width:100%}.term pre{min-height:280px;font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#top" class="logo">tobi<b>.dev</b></a>
+  <div class="links"><a href="#stack">stack</a><a href="#work">work</a><a href="#experience">experience</a><a href="#contact">contact</a></div>
+  <a href="mailto:oluwatobiato@gmail.com" class="hire">Hire me</a>
+</div></nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <p class="status">Open to remote, relocation &amp; visa sponsorship</p>
+      <h1>Oluwatobiloba Atobajaye<span>Lead Developer</span></h1>
+      <p class="lede">I design, build and ship fast, responsive websites and web apps, from a first wireframe to a live launch. Five-plus years, 200+ sites delivered, based in Lagos, Nigeria.</p>
+      <div class="cta">
+        <a class="btn p" href="#work">View my work</a>
+        <a class="btn" href="https://thenexiesolutions.com/wp-content/uploads/2026/08/Oluwatobi_AtobajayeCV_Updated.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Terminal introducing the developer">
+      <div class="term-bar"><i></i><i></i><i></i><span>~/tobi — zsh</span></div>
+      <pre id="term" aria-live="off"></pre>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>200+</b><span>Websites delivered</span></div>
+    <div class="stat"><b>5+ yrs</b><span>Shipping production code</span></div>
+    <div class="stat"><b>5</b><span>Countries served</span></div>
+    <div class="stat"><b>10+</b><span>Industries</span></div>
+  </div>
+</header>
+
+<section id="stack"><div class="wrap">
+  <div class="head"><h2>The stack I ship with</h2><p>Hand-coded where it matters, WordPress and Elementor where speed matters. Always tuned for performance, SEO and accessibility.</p></div>
+  <div class="stack">
+    <div><h3>frontend</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>Responsive design</span><span>Cross-browser</span></div></div>
+    <div><h3>backend &amp; cms</h3><div class="chips"><span>PHP</span><span>WordPress</span><span>Elementor Pro</span><span>WooCommerce</span><span>API integration</span><span>Payment gateways</span></div></div>
+    <div><h3>tooling &amp; ops</h3><div class="chips"><span>Git &amp; GitHub</span><span>VS Code</span><span>Figma</span><span>cPanel</span><span>DNS &amp; SSL</span><span>Backups &amp; migrations</span><span>Google Analytics</span><span>Search Console</span></div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Live projects across ecommerce, education, health, real estate and more. Filter by industry or country, then open the live site.</p></div>
+  <div class="filters">
+    <div class="row"><label>industry</label><span id="fInd" class="row"></span></div>
+    <div class="row"><label>country</label><span id="fCty" class="row"></span></div>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2></div>
+  <div class="tl">
+    <article>
+      <time>Jan 2025 — Present</time>
+      <h3>Lead Developer</h3>
+      <p class="org">The Nexie Solutions Ltd</p>
+      <ul>
+        <li>Lead the web development team, delivering 200+ responsive websites for clients worldwide.</li>
+        <li>Build with HTML, CSS, JavaScript, PHP, WordPress and Elementor, improving SEO, speed, accessibility and responsiveness.</li>
+        <li>Integrate payment gateways, booking systems, custom AI chatbots and third-party APIs.</li>
+        <li>Manage hosting, SSL, DNS, backups and migrations.</li>
+      </ul>
+    </article>
+    <article>
+      <time>Jan 2021 — Dec 2024</time>
+      <h3>Freelance Web Developer</h3>
+      <p class="org">Independent, local and international clients</p>
+      <ul>
+        <li>Designed and built responsive websites for clients in Nigeria and abroad.</li>
+        <li>Customized WordPress sites and built high-converting landing pages.</li>
+        <li>Redesigned existing sites to improve SEO and performance.</li>
+        <li>Delivered every project on schedule.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="edu">
+    <div><small>education</small><h3>B.Tech, Building Technology</h3><p>Federal University of Technology, Akure — 2023</p></div>
+    <div><small>certification</small><h3>Digital Marketing Certification</h3><p>TCS Plus Academy</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <p class="big">Have a project in mind? <a href="mailto:oluwatobiato@gmail.com">Let’s build it.</a></p>
+  <div class="cta">
+    <a class="btn p" href="mailto:oluwatobiato@gmail.com">oluwatobiato@gmail.com</a>
+    <a class="btn" href="tel:+2347063674314">+234 706 367 4314</a>
+    <a class="btn" href="https://linktr.ee/oluwatobiatobajaye" target="_blank" rel="noopener">Linktree</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Oluwatobiloba Atobajaye</span><span>Lagos, Nigeria</span></div></footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Oluwatobiloba Atobajaye","jobTitle":"Lead Developer","email":"mailto:oluwatobiato@gmail.com","telephone":"+2347063674314","address":{"@type":"PostalAddress","addressLocality":"Lagos","addressCountry":"NG"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Federal University of Technology, Akure"},"knowsAbout":["Full Stack Web Development","WordPress Development","Frontend Development","SEO"],"sameAs":["https://linktr.ee/oluwatobiatobajaye"]}
+</script>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- terminal ---------- */
+  var term = document.getElementById('term');
+  var lines = [
+    '<span class="k">$</span> whoami',
+    '<span class="s">oluwatobiloba-atobajaye</span>',
+    '<span class="k">$</span> cat role.json',
+    '{ <span class="k">"title"</span>: <span class="s">"Lead Developer"</span>,',
+    '  <span class="k">"base"</span>: <span class="s">"Lagos, NG"</span>,',
+    '  <span class="k">"shipped"</span>: <span class="s">200</span>,',
+    '  <span class="k">"stack"</span>: [<span class="s">"JS"</span>, <span class="s">"PHP"</span>, <span class="s">"WordPress"</span>] }',
+    '<span class="k">$</span> ./deploy --production',
+    '<span class="c">✔ built in 4.2s</span>',
+    '<span class="c">✔ live, ready for your project</span>',
+    '<span class="k">$</span> <span class="caret"></span>'
+  ];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0;
+  function type(){
+    if (i >= lines.length) return;
+    term.innerHTML = lines.slice(0, i + 1).join('\n');
+    i++;
+    setTimeout(type, /^<span class="k">\$<\/span> [a-z.]/.test(lines[i-1]) ? 650 : 330);
+  }
+  if (reduce) term.innerHTML = lines.join('\n'); else type();
+
+  /* ---------- work ---------- */
+  var B = 'https://thenexiesolutions.com/wp-content/uploads/2026/';
+  // [name, industry, country, service, description, image, url]
+  var W = [
+    ['Be Happy Limo','Travel','Ghana','Website Design','Premium chauffeur and car hire site for an Accra company, covering airport transfers, weddings, corporate travel and tours.','11/Screenshot-2026-11-14-at-17.14.48-scaled.png','https://behappylimo.com/'],
+    ['Everlast Appliances','Ecommerce','Ghana','Ecommerce Website','Full online store for an Accra appliance brand with clear product organisation and a smooth checkout.','11/Screenshot-2026-11-14-at-17.08.30-scaled.png','https://everlastappliances.com/'],
+    ['Hay Properties','Real Estate','Nigeria','Website, SEO & AI Chatbot','Property listings platform with local Lagos SEO and a custom AI chatbot that answers customer questions around the clock.','09/Screenshot-2026-09-14-at-21.45.36-scaled.png','https://haypropertydl.com/'],
+    ['Jude Chinyenwoko','Personal','Nigeria','Portfolio Website','Personal platform for a pastor, engineer and author, bringing ministry, writing and community work into one place.','08/Screenshot-2026-08-06-at-12.36.21-scaled.png','https://judechinyenwoko.com/'],
+    ['LBS Executive Education','Education','Nigeria','LMS & Website','Dedicated digital home for a business school’s executive education arm, with a full LMS and AI chatbot.','07/Screenshot-2026-07-14-at-13.01.10-scaled.png','https://www.lbs.edu.ng/executive-education/'],
+    ['Fortune Health Plus','Health','Nigeria','Website Design','Impact-focused site connecting communities to health resources and development programmes.','05/Screenshot-2026-05-12-at-21.18.28-scaled.png','https://fortunehealthplusinitiative.org'],
+    ['Rising Stars Academy','Education','Nigeria','School Website','Admissions, programmes and curriculum brought together in one clear school website.','03/Screenshot-2026-03-31-at-18.44.09-scaled.png','https://therisingstarsacademy.com/'],
+    ['Lekki Open Education','Education','Nigeria','Website Design','Digital learning platform with a clear path from resource discovery to enrolment.','03/Screenshot-2026-03-31-at-16.52.30-scaled.png','https://lekkiopen.com/'],
+    ['IETC Learning Platform','Education','Nigeria','LMS Website','Scalable e-learning platform for course delivery, enrolment, resources and certification.','05/Screenshot-2026-05-12-at-21.26.33-scaled.png','https://lms.iet-c.org/'],
+    ['Myflow Hub','Health','Nigeria','Website + Ecommerce','Nonprofit platform promoting menstrual health, pairing the mission with a store for supporters.','08/Screenshot-2026-08-06-at-12.28.36-scaled.png','https://myflowhub.ng/'],
+    ['DolaQ Engagement','Events','Nigeria','Landing Page + Registration','Event landing page with a custom registration system managing sign-ups end to end.','07/Screenshot-2026-07-14-at-12.53.36-scaled.png','https://dolaq2026.com.ng/'],
+    ['Creative Board','Agency','Nigeria','Agency Website','Service-driven agency site presenting web, design and digital solutions clearly.','07/Screenshot-2026-07-09-at-15.51.47-scaled.png','https://creativeboardsolutions.com'],
+    ['Anneze Fever','Ecommerce','Nigeria','Ecommerce Website','Fashion store built around bold brand expression and curated collections.','03/Screenshot-2026-03-31-at-19.19.57-scaled.png','https://annezefever.com'],
+    ['Krill Fragrances','Ecommerce','United Kingdom','Ecommerce Website','Fragrance store that carries the brand identity from the homepage through checkout.','06/Screenshot-2026-06-03-at-02.23.08-scaled.png','https://krillfragrances.com/'],
+    ['Posh','Ecommerce','United Kingdom','Ecommerce Website','Premium linen storefront with elevated product staging and a streamlined checkout.','03/Screenshot-2026-03-31-at-16.58.53-scaled.png','https://poshpurplelinen.com/'],
+    ['Perfect SF','Finance','United Kingdom','Website Design','Mortgage services site that turns a complex product range into a clear lead-generation path.','03/Screenshot-2026-03-31-at-17.31.11-scaled.png','https://perfectsf.co.uk/'],
+    ['SPG Lawyers','Finance','United Kingdom','Law Firm Website','Legal services site with each practice area presented clearly and an accessible inquiry flow.','04/Screenshot-2026-04-01-at-13.51.56-scaled.png','https://spglawfirmsllc.com/'],
+    ['Nadli','Ecommerce','United States','Ecommerce Design','Conversion-focused store for a natural beauty brand with a seamless product-to-checkout path.','04/Screenshot-2026-03-31-at-18.58.40-scaled.png','https://nadliproducts.com/'],
+    ['Davineluxe','Ecommerce','United States','Ecommerce Website','Premium fashion storefront with a clean, elegant interface and smooth checkout.','03/Screenshot-2026-03-31-at-19.12.29-scaled.png','https://davineluxe.com/'],
+    ['El-noor Energies','Energy','United States','Corporate Website','Professional corporate site presenting an oil and gas company’s services and capability.','04/Screenshot-2026-04-02-at-18.08.35-1-1-scaled.png','https://new.el-noorenergies.com/']
+  ];
+
+  var ind = 'All', cty = 'All';
+  var grid = document.getElementById('grid'), count = document.getElementById('count');
+
+  function uniq(i){ var o = ['All']; W.forEach(function(w){ if (o.indexOf(w[i]) < 0) o.push(w[i]); }); return o; }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  function chips(el, list, getter, setter){
+    el.innerHTML = '';
+    list.forEach(function(name){
+      var n = name === 'All' ? W.length : W.filter(function(w){ return w[getter] === name; }).length;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'f' + (name === (getter === 1 ? ind : cty) ? ' on' : '');
+      b.textContent = name + ' (' + n + ')';
+      b.addEventListener('click', function(){ setter(name); });
+      el.appendChild(b);
+    });
+  }
+
+  function render(){
+    var list = W.filter(function(w){ return (ind === 'All' || w[1] === ind) && (cty === 'All' || w[2] === cty); });
+    count.textContent = list.length + (list.length === 1 ? ' project' : ' projects');
+    grid.innerHTML = list.map(function(w, k){
+      return '<article class="card" style="animation-delay:' + Math.min(k * 40, 320) + 'ms">' +
+        '<a class="shot" href="' + w[6] + '" target="_blank" rel="noopener" aria-label="Open ' + esc(w[0]) + '" tabindex="-1">' +
+        '<img src="' + B + w[5] + '" alt="' + esc(w[0]) + ' website preview" loading="lazy"><em>' + w[2] + '</em></a>' +
+        '<div class="cb"><small>' + esc(w[3]) + '</small><h3>' + esc(w[0]) + '</h3><p>' + esc(w[4]) + '</p>' +
+        '<a href="' + w[6] + '" target="_blank" rel="noopener">Visit live site</a></div></article>';
+    }).join('');
+    chips(document.getElementById('fInd'), uniq(1), 1, function(v){ ind = v; render(); });
+    chips(document.getElementById('fCty'), uniq(2), 2, function(v){ cty = v; render(); });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
