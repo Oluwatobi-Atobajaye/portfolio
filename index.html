@@ -107,6 +107,44 @@ h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;li
 .cb a:hover::after{transform:translate(2px,-2px)}
 .count{font-family:var(--mono);font-size:.76rem;color:var(--dim);margin-bottom:18px}
 
+
+/* hud photo frame */
+.hero{position:relative}
+.rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.hero-grid{position:relative;z-index:1}
+.frame{position:relative;aspect-ratio:4/5;border:1px solid var(--line);background:#050505;overflow:hidden;box-shadow:0 0 0 1px rgba(11,110,63,.3),0 30px 90px rgba(11,110,63,.22)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(.9) contrast(1.08) brightness(.92);transition:filter .6s}
+.frame:hover img{filter:grayscale(0) contrast(1.02) brightness(1)}
+.frame::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 45%),repeating-linear-gradient(0deg,rgba(35,168,99,.05) 0 1px,transparent 1px 3px);pointer-events:none}
+.cn{position:absolute;width:26px;height:26px;z-index:3;pointer-events:none;border:2px solid var(--g2)}
+.cn.tl{top:-1px;left:-1px;border-right:0;border-bottom:0}.cn.tr{top:-1px;right:-1px;border-left:0;border-bottom:0}
+.cn.bl{bottom:-1px;left:-1px;border-right:0;border-top:0}.cn.br{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.scan{position:absolute;left:0;right:0;height:2px;z-index:2;background:linear-gradient(90deg,transparent,var(--g2),transparent);box-shadow:0 0 18px var(--g2);animation:scan 6s ease-in-out infinite}
+@keyframes scan{0%{top:0;opacity:0}10%,90%{opacity:.9}100%{top:100%;opacity:0}}
+.hud{position:absolute;left:16px;right:16px;z-index:3;display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.75)}
+.hud.top{top:16px}.hud.bot{bottom:16px}
+.hud b{color:var(--g2);font-weight:500}
+.nm{position:absolute;left:16px;bottom:40px;z-index:3;font-weight:700;font-size:1.05rem}
+.nm small{display:block;font-family:var(--mono);font-weight:400;font-size:.7rem;color:var(--g2)}
+
+/* spotlight + ticker + about */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--x,50%) var(--y,20%),rgba(35,168,99,.09),transparent 65%)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.track{display:inline-flex;animation:tick 32s linear infinite}
+.track span{padding:0 22px}.track span::after{content:'//';margin-left:44px;color:var(--g2)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tag{font-family:var(--mono);font-size:.78rem;color:var(--g2);margin-bottom:12px}
+.tag::before{content:'$ cd ';color:var(--dim)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.sys{margin-top:26px;border:1px solid var(--line);font-family:var(--mono);font-size:.8rem}
+.sys div{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;border-top:1px solid var(--line)}
+.sys div:first-child{border-top:0}
+.sys dt{color:var(--dim)}.sys dd{color:#fff;text-align:right}
+.sys dd.ok{color:var(--g2)}
+.card{position:relative}
+.card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(35,168,99,.13),transparent 70%)}
+.card:hover::after{opacity:1}
+
 /* timeline */
 .tl{border-left:1px solid var(--line);margin-left:6px;padding-left:34px}
 .tl article{position:relative;padding-bottom:42px}
@@ -130,12 +168,13 @@ h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;li
 footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stack{grid-template-columns:1fr}.links{display:none}}
+@media(max-width:960px){.about-grid{grid-template-columns:1fr}.frame{max-width:440px}.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stack{grid-template-columns:1fr}.links{display:none}}
 @media(max-width:600px){.wrap{padding:0 18px}.hero{padding:60px 0 48px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.edu{grid-template-columns:1fr}section{padding:64px 0}.row label{width:100%}.term pre{min-height:280px;font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="spot" id="spot" aria-hidden="true"></div>
 
 <nav><div class="wrap">
   <a href="#top" class="logo">tobi<b>.dev</b></a>
@@ -144,6 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></nav>
 
 <header class="hero wrap" id="top">
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas>
   <div class="hero-grid">
     <div>
       <p class="status">Open to remote, relocation &amp; visa sponsorship</p>
@@ -154,9 +194,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <a class="btn" href="https://thenexiesolutions.com/wp-content/uploads/2026/08/Oluwatobi_AtobajayeCV_Updated.pdf" target="_blank" rel="noopener">Download CV</a>
       </div>
     </div>
-    <div class="term" aria-label="Terminal introducing the developer">
-      <div class="term-bar"><i></i><i></i><i></i><span>~/tobi — zsh</span></div>
-      <pre id="term" aria-live="off"></pre>
+    <div class="frame" id="frame">
+      <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><i class="scan"></i>
+      <img src="https://thenexiesolutions.com/wp-content/uploads/2026/05/ChatGPT-Image-May-12-2026-09_36_07-PM.png" alt="Portrait of Oluwatobiloba Atobajaye" fetchpriority="high">
+      <div class="hud top"><span>ID <b>TOBI-001</b></span><span id="clock">--:--:-- WAT</span></div>
+      <div class="nm">Oluwatobiloba Atobajaye<small>&gt; lead_developer</small></div>
+      <div class="hud bot"><span>6.5244°N 3.3792°E</span><span><b>●</b> online</span></div>
     </div>
   </div>
   <div class="stats">
@@ -167,8 +210,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </header>
 
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="about"><div class="wrap"><div class="about-grid">
+  <div class="term" aria-label="Terminal introducing the developer">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/tobi — zsh</span></div>
+    <pre id="term" aria-live="off"></pre>
+  </div>
+  <div>
+    <p class="tag">about</p>
+    <h2>Code that ships, sites that sell.</h2>
+    <p class="lede" style="margin-bottom:0">I turn briefs into fast, accessible, search-friendly websites and web apps, then handle hosting, SSL and handover so clients can go live with confidence.</p>
+    <dl class="sys">
+      <div><dt>role</dt><dd>Lead Developer</dd></div>
+      <div><dt>location</dt><dd>Lagos, Nigeria</dd></div>
+      <div><dt>uptime</dt><dd>5+ years</dd></div>
+      <div><dt>deployed</dt><dd>200+ websites</dd></div>
+      <div><dt>status</dt><dd class="ok">● open to work</dd></div>
+    </dl>
+  </div>
+</div></div></section>
+
 <section id="stack"><div class="wrap">
-  <div class="head"><h2>The stack I ship with</h2><p>Hand-coded where it matters, WordPress and Elementor where speed matters. Always tuned for performance, SEO and accessibility.</p></div>
+  <div class="head"><p class="tag">stack</p><h2>The stack I ship with</h2><p>Hand-coded where it matters, WordPress and Elementor where speed matters. Always tuned for performance, SEO and accessibility.</p></div>
   <div class="stack">
     <div><h3>frontend</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>Responsive design</span><span>Cross-browser</span></div></div>
     <div><h3>backend &amp; cms</h3><div class="chips"><span>PHP</span><span>WordPress</span><span>Elementor Pro</span><span>WooCommerce</span><span>API integration</span><span>Payment gateways</span></div></div>
@@ -177,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="head"><h2>Selected work</h2><p>Live projects across ecommerce, education, health, real estate and more. Filter by industry or country, then open the live site.</p></div>
+  <div class="head"><p class="tag">work</p><h2>Selected work</h2><p>Live projects across ecommerce, education, health, real estate and more. Filter by industry or country, then open the live site.</p></div>
   <div class="filters">
     <div class="row"><label>industry</label><span id="fInd" class="row"></span></div>
     <div class="row"><label>country</label><span id="fCty" class="row"></span></div>
@@ -187,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="head"><h2>Experience</h2></div>
+  <div class="head"><p class="tag">experience</p><h2>Experience</h2></div>
   <div class="tl">
     <article>
       <time>Jan 2025 — Present</time>
@@ -260,7 +324,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     i++;
     setTimeout(type, /^<span class="k">\$<\/span> [a-z.]/.test(lines[i-1]) ? 650 : 330);
   }
-  if (reduce) term.innerHTML = lines.join('\n'); else type();
+  if (reduce) term.innerHTML = lines.join('\n');
+  else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(e){ if (e[0].isIntersecting){ io.disconnect(); type(); } }, {threshold:.4});
+    io.observe(term);
+  } else type();
 
   /* ---------- work ---------- */
   var B = 'https://thenexiesolutions.com/wp-content/uploads/2026/';
@@ -321,6 +389,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     chips(document.getElementById('fCty'), uniq(2), 2, function(v){ cty = v; render(); });
   }
   render();
+
+  /* ---------- clock, spotlight, ticker ---------- */
+  var clock = document.getElementById('clock');
+  function tickClock(){ try{ clock.textContent = new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Lagos',hour12:false}) + ' WAT'; }catch(e){} }
+  tickClock(); setInterval(tickClock, 1000);
+
+  var spot = document.getElementById('spot');
+  window.addEventListener('pointermove', function(e){ spot.style.setProperty('--x', e.clientX+'px'); spot.style.setProperty('--y', e.clientY+'px'); });
+  grid.addEventListener('pointermove', function(e){
+    var c = e.target.closest('.card'); if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX-r.left)+'px'); c.style.setProperty('--my', (e.clientY-r.top)+'px');
+  });
+
+  var items = ['HTML5','CSS3','JavaScript','PHP','WordPress','Elementor','WooCommerce','REST APIs','Git','Figma','SEO','Performance','DNS & SSL'];
+  var t = items.map(function(x){ return '<span>'+x+'</span>'; }).join('');
+  document.getElementById('track').innerHTML = t + t;
+
+  /* ---------- code rain behind hero ---------- */
+  var cv = document.getElementById('rain');
+  if (!reduce && cv.getContext) {
+    var cx = cv.getContext('2d'), cols, drops, fs = 16, chars = '01{}</>;=()$#'.split('');
+    function size(){ cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; cols = Math.floor(cv.width/fs); drops = []; for (var i=0;i<cols;i++) drops[i] = Math.random()*-40; }
+    size(); window.addEventListener('resize', size);
+    setInterval(function(){
+      cx.fillStyle = 'rgba(0,0,0,.12)'; cx.fillRect(0,0,cv.width,cv.height);
+      cx.fillStyle = '#23a863'; cx.font = fs+'px JetBrains Mono, monospace';
+      for (var i=0;i<cols;i++){
+        cx.fillText(chars[Math.floor(Math.random()*chars.length)], i*fs, drops[i]*fs);
+        if (drops[i]*fs > cv.height && Math.random() > .975) drops[i] = 0;
+        drops[i] += .5;
+      }
+    }, 60);
+  }
 })();
 </script>
 </body>
